@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F7F8FC;color:#0E1018;font-family:Manrope,Arial,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+a{color:#1f48c4}
+.top{background:#fff;border-bottom:1px solid #e6e9f2}
+.top__in,.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.top__in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px;color:#0E1018;text-decoration:none}
+.btn{display:inline-block;padding:11px 18px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+.btn_or{background:#F6961B;color:#fff}.btn_bl{background:#2F63F6;color:#fff}
+.wrap{display:flex;flex-direction:column;gap:40px;padding-top:36px;padding-bottom:64px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#d96f08}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+h1{margin:6px 0 4px;font-family:"Space Grotesk",sans-serif;font-size:40px;letter-spacing:-1.4px}
+.sub{margin:0;color:#565c6b;font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(4,auto);gap:8px 28px;padding:16px 20px;border-radius:16px;background:#fff;border:1px solid #e6e9f2}
+.facts span{display:block;font-size:11px;color:#8d93a3;font-weight:800;text-transform:uppercase;letter-spacing:.8px}.facts b{font-size:14.5px}
+.done{color:#15803d}
+.block{display:flex;flex-direction:column;gap:16px}
+.bh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.bh h2{margin:0;font-family:"Space Grotesk",sans-serif;font-size:26px;letter-spacing:-.6px}.bh span{font-size:13px;color:#8d93a3;font-weight:600}
+.progress{display:flex;align-items:center;gap:16px;color:#565c6b}
+.progress__bar{flex:1;height:10px;border-radius:99px;background:#e6ecfb;overflow:hidden}.progress__bar i{display:block;height:100%;background:#2F63F6}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.tile{padding:16px;border-radius:16px;background:#fff;border:1px solid #e6e9f2}
+.tile b{display:block;font-family:"Space Grotesk",sans-serif;font-size:28px;letter-spacing:-.8px;line-height:1.1}
+.tile span{display:block;margin-top:4px;font-size:12.5px;color:#565c6b;font-weight:600;line-height:1.35}
+.tile.ok b{color:#15803d}.tile.or b{color:#d96f08}
+.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{padding:18px;border-radius:16px;background:#fff;border:1px solid #e6e9f2}
+.card h3{margin:0;font-family:"Space Grotesk",sans-serif;font-size:19px}.card p{margin:4px 0 10px;color:#565c6b;font-size:13.5px}
+.tablewrap{background:#fff;border:1px solid #e6e9f2;border-radius:16px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#8d93a3;padding:12px 14px;border-bottom:1px solid #e6e9f2;background:#f7f8fb}
+td{padding:12px 14px;border-bottom:1px solid #eef0f5;vertical-align:middle}
+td small{display:block;color:#8d93a3;font-size:12px;margin-top:2px}
+.n{text-align:right}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:800;margin:1px 0}
+.ok{background:#e7f6ec;color:#15803d}.wait{background:#fff4e5;color:#b45f06}.off{background:#f1f3f8;color:#5a6072}.bad{background:#fdecec;color:#b42318}
+.ai{display:inline-block;padding:3px 9px;border-radius:99px;font-weight:800;font-size:13px;background:#FFEDE5;color:#C2410C}.ai_ahrefs{background:#E6EEFF;color:#1D4ED8}
+.up{color:#15803d;font-weight:800}.down{color:#b42318;font-weight:800}
+.track{padding:26px;border-radius:24px;background:#F3F6FE;border:1px solid #dde5fb}
+.fine{margin:0;font-size:12px;color:#8d93a3}
+.checks{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:12px}
+.check{display:flex;gap:10px}.check b{display:block;font-size:14px}.check div>span{display:block;font-size:12.5px;color:#565c6b}
+.check i{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;font-style:normal}
+.bar{display:grid;grid-template-columns:150px 1fr 34px;align-items:center;gap:10px;font-size:13.5px;margin:8px 0}
+.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar div{height:10px;border-radius:99px;background:#eef1f7;overflow:hidden}.bar i{display:block;height:100%}.bar b{text-align:right}
+.next{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px;border-radius:24px;background:#0E1018;color:#fff}
+.next h2{margin:6px 0;font-family:"Space Grotesk",sans-serif;font-size:26px}.next p{margin:0;color:#c9cdda;max-width:620px}
+.next__btns{display:flex;gap:10px;flex-wrap:wrap}
+.rel{margin:12px 0 4px}.rel__top{display:flex;justify-content:space-between;font-size:14px;font-weight:700}.rel__top b{font-family:"Space Grotesk",sans-serif;font-size:20px;color:#d96f08}
+.rel__bar{height:10px;border-radius:99px;background:#eef1f7;overflow:hidden;margin-top:6px}.rel__bar i{display:block;height:100%;background:#F6961B;border-radius:99px}.rel small{display:block;margin-top:4px;color:#8d93a3;font-size:12px}
+.track .card+.grid2,.track .card{margin-top:0}.track{gap:16px}.tablewrap_flat{border:0;border-radius:0}.muted{color:#8d93a3}
+.xsell{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;padding:30px;border-radius:24px;background:#0E1018;color:#fff}
+.xsell h2{margin:6px 0 8px;font-family:"Space Grotesk",sans-serif;font-size:28px}.xsell p{margin:0;color:#c9cdda}
+.xsell__pts{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px;color:#fff;font-size:14px}.xsell__pts li:before{content:"✓  ";color:#F6961B;font-weight:800}
+.xsell__side{padding:20px;border-radius:18px;background:#1A1E2A;display:flex;flex-direction:column;gap:10px}
+.xsell__label{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#8d93a3}
+.code{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 16px;border:2px dashed #F6961B;border-radius:12px}
+.code b{font-family:"Space Grotesk",sans-serif;font-size:24px;letter-spacing:2px;color:#F6961B}.code button{border:0;border-radius:9px;padding:9px 14px;background:#fff;color:#0E1018;font-weight:800;cursor:pointer;font-family:inherit}
+.xsell__note{font-size:12.5px;color:#aeb4c3}.btn_ghost{background:transparent;color:#fff;border:1.5px solid #4a5166}
+@media (max-width:1023px){.xsell{grid-template-columns:1fr}}
+.khbtn{border:1px solid #dde5fb;background:#fff;color:#1f48c4;font-weight:800;font-size:12.5px;padding:6px 10px;border-radius:9px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.khist td{background:#f7f9ff;padding:12px 14px}.khist__in{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.khist__label{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#8d93a3;margin-right:6px}
+.khist__m{display:inline-flex;align-items:baseline;gap:6px;padding:6px 10px;border-radius:10px;background:#fff;border:1px solid #e6e9f2}
+.khist__m small{color:#8d93a3;font-size:12px}.khist__m b{font-size:15px}.khist__m em{font-style:normal;font-size:12px;font-weight:800}
+.tk{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;padding:30px;border-radius:24px;background:linear-gradient(135deg,#EEF3FF,#F8FAFF);border:1px solid #d8e2fb}
+.tk h2{margin:6px 0 8px;font-family:"Space Grotesk",sans-serif;font-size:28px;letter-spacing:-.7px;line-height:1.15}
+.tk__lead{margin:0 0 18px;color:#4a5468;font-size:15px;line-height:1.55}
+.tk__grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tk__i{display:flex;gap:12px;padding:14px;border-radius:16px;background:#fff;border:1px solid #e3e9f7}
+.tk__ic{flex:none;width:40px;height:40px;border-radius:12px;background:#EAF0FD;color:#2F63F6;display:flex;align-items:center;justify-content:center}
+.tk__i b{display:block;font-size:14.5px}.tk__i span{display:block;font-size:12.5px;color:#565c6b;line-height:1.45;margin-top:2px}
+.tk__i em{display:inline-block;margin-top:6px;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#2F63F6;background:#EEF3FF;border-radius:6px;padding:2px 7px}
+.tk__side{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.tk__mock{border-radius:18px;background:#fff;border:1px solid #dfe6f6;box-shadow:0 14px 40px rgba(30,60,140,.12);overflow:hidden}
+.tk__bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#F3F6FC;border-bottom:1px solid #e6ebf5}
+.tk__bar i{width:9px;height:9px;border-radius:50%;background:#d5dbe8}.tk__bar span{margin-left:8px;font-size:12px;color:#7a8499;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tk__body{padding:6px 16px}
+.tk__row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f0f2f7;font-size:14px}.tk__row:last-child{border-bottom:0}
+.tk__row b{font-weight:700}.tk__ok{font-weight:800;color:#15803d}
+.tk__btn{display:flex;justify-content:center;align-items:center;gap:8px;padding:15px 18px;border-radius:14px;background:#F6961B;color:#fff;font-weight:800;font-size:15.5px;text-decoration:none}
+.tk__btn:hover{background:#e5850c}
+.tk__note{margin:0;text-align:center;font-size:12.5px;color:#7a8499}
+.more{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.more_4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mc{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:18px;background:#fff;border:1px solid #e6e9f2;text-decoration:none;color:#0E1018;transition:transform .15s,box-shadow .15s}
+.mc:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(30,45,90,.1)}
+.mc b{font-size:16px;line-height:1.25}.mc__d{font-size:13px;color:#565c6b;line-height:1.45;flex:1}
+.mc__f{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px;font-size:13px}
+.mc__f em{font-style:normal;font-weight:800}.mc__f i{font-style:normal;color:#2F63F6;font-weight:800}
+.mc_hl{background:#0E1018;color:#fff;border-color:#0E1018}.mc_hl .mc__d{color:#c9cdda}.mc_hl .mc__f i{color:#F6A12A}
+.mc__tag{position:absolute;top:-11px;left:16px;background:#F6A12A;color:#1d1300;font-size:11.5px;font-weight:800;border-radius:99px;padding:3px 10px}
+@media (max-width:1023px){.tk{grid-template-columns:1fr}.more,.more_4{grid-template-columns:1fr 1fr}}
+@media (max-width:639px){.tk{padding:20px}.tk__grid{grid-template-columns:1fr}.more,.more_4{grid-template-columns:1fr}.tablewrap table{min-width:640px}}
+.block,.tablewrap,.card,.track{min-width:0;max-width:100%}
+.why{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.why li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:14.5px;line-height:1.5;color:#d7dae4}
+.why li i{width:26px;height:26px;border-radius:50%;background:rgba(246,161,42,.16);color:#F6A12A;font-style:normal;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.why b{color:#fff}
+.xsell__why{margin:22px 0 0;font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#8d93a3}
+.ok-all{display:inline-flex;align-items:center;gap:6px;color:#15803d;font-weight:800}
+.foot{text-align:center;color:#8d93a3;font-size:12.5px;padding:0 0 40px}
+@media (max-width:1023px){.tiles{grid-template-columns:repeat(3,1fr)}.grid2,.grid3{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,auto)}}
+@media (max-width:639px){.tiles{grid-template-columns:repeat(2,1fr)}.next{flex-direction:column;align-items:flex-start}h1{font-size:30px}.wrap{padding-left:16px;padding-right:16px}}
+</style>
+<title>Crowdo Links report</title>
+</head>
+<body>
+<header class="top"><div class="top__in"><a class="logo" href="https://crowdo.net/"><svg width="26" height="26" viewBox="11 10 79 80"><path d="M74,26 A33 33 0 1 0 74,74" fill="none" stroke="#2F63F6" stroke-width="13" stroke-linecap="round"/><circle cx="78" cy="50" r="10.5" fill="#F2851A"/></svg>Crowdo</a><a class="btn btn_or" id="mgr" href="https://clients.crowdo.net/orders/">Talk to your manager</a></div></header>
+<main class="wrap" id="app"></main>
+<div class="foot">Crowdo · reports update automatically · questions: support@crowdo.net</div>
+<script>
+var DATA = {"order": {"id": "E96B3B95", "site": "https://discountmoving.ca", "brand": "discountmoving.ca", "service": "Crowdo Links", "package": "12 links · Regular", "ordered": "12", "orderDate": "23.12.2026", "deadline": "1.1.2027", "manager": "Andrei", "status": "В работе", "doneDate": "", "mustStart": "27.12.2026", "row": 5755, "startRow": 491}, "links": [], "planned": [{"target": "https://discountmoving.ca/", "anchor": "Discount Moving"}, {"target": "https://discountmoving.ca/", "anchor": "discountmoving.ca"}, {"target": "https://discountmoving.ca/", "anchor": "https://discountmoving.ca/"}, {"target": "https://discountmoving.ca/montreal-movers/", "anchor": "movers montreal"}, {"target": "https://discountmoving.ca/montreal-movers/", "anchor": "https://discountmoving.ca/montreal-movers/"}, {"target": "https://discountmoving.ca/laval-movers/", "anchor": "laval movers"}, {"target": "https://discountmoving.ca/laval-movers/", "anchor": "https://discountmoving.ca/laval-movers/"}, {"target": "https://discountmoving.ca/longueuil-movers/", "anchor": "longueuil movers"}, {"target": "https://discountmoving.ca/longueuil-movers/", "anchor": "https://discountmoving.ca/longueuil-movers/"}, {"target": "https://discountmoving.ca/cheap-movers-montreal/", "anchor": "cheap movers montreal https://discountmoving.ca/best-moving-companies-montreal/"}, {"target": "https://discountmoving.ca/cheap-movers-montreal/", "anchor": "best moving companies montreal https://discountmoving.ca/best-long-distance-moving-companies-canada/"}, {"target": "https://discountmoving.ca/cheap-movers-montreal/", "anchor": "long distance movers montreal"}], "keywords": [], "prompts": [], "next": {"product": {"name": "AI-Visible Crowd Mentions", "kicker": "AI", "price": "from $109", "url": "https://clients.crowdo.net/order/crowdolink", "text": "Brand mentions in the communities AI engines cite – so your brand shows up in ChatGPT, Gemini and Google AI answers.", "points": ["Mentions in active community threads", "Placements on communities with AI citations", "Report with every URL"]}, "reorder": false, "code": "NEXT10", "discount": "10%", "title": "Add AI-Visible Crowd Mentions"}, "more": [{"name": "AI-Visible Crowd Mentions", "kicker": "AI", "price": "from $109", "url": "https://clients.crowdo.net/order/crowdolink", "text": "Brand mentions in the communities AI engines cite – so your brand shows up in ChatGPT, Gemini and Google AI answers."}, {"name": "Reddit Brand Mentions", "kicker": "Reddit", "price": "from $259 / mo", "url": "https://clients.crowdo.net/order/reddit_promo", "text": "Your brand recommended in active subreddits – Reddit is the #1 cited domain in AI answers."}, {"name": "Quora Promotion", "kicker": "Quora", "price": "from $124", "url": "https://clients.crowdo.net/order/quora-links", "text": "Expert answers on the questions your customers ask – Quora is the #1 cited domain in Google AI Overviews."}, {"name": "Jetpack Backlinks", "kicker": "Authority", "price": "from $90 / mo", "url": "https://clients.crowdo.net/order/jetpack", "text": "Dofollow backlinks on DR 50–90 domains, every month."}, {"name": "Foundation Links", "kicker": "Foundation", "price": "from $119", "url": "https://clients.crowdo.net/order/foundational-packages", "text": "Articles, PDFs, bookmarks and profiles – a natural base for your backlink profile."}], "updated": "24.12.2026"};
+</script>
+<script>
+(function () {
+  var D = DATA, o = D.order || {}, el = document.getElementById('app');
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var num = function (s) { var v = parseFloat(String(s || '').replace(/[\s,]/g, '').replace(/[^\d.]/g, '')); return isNaN(v) ? null : v; };
+  var host = function (u) { return String(u || '').replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0]; };
+  var FINAL = /готово|completed/i.test(o.status || '');
+  if (o.id) document.getElementById('mgr').href = 'https://clients.crowdo.net/orders/' + encodeURIComponent(o.id);
+  document.title = 'Crowdo Links report – ' + (host(o.site) || o.site || '');
+
+  var links = D.links || [];
+  var planned = D.planned || [];
+  var ordered = num(o.ordered) || links.length || planned.length;
+  var total = links.length;
+  var live = links.filter(function (l) { return /live|живая/i.test(l.status); }).length;
+  var domains = {};
+  links.forEach(function (l) { var hst = host(l.thread); if (hst) domains[hst] = 1; });
+  var uniqueDomains = Object.keys(domains).length;
+  var targets = {};
+  links.forEach(function (l) { if (l.target) targets[l.target] = (targets[l.target] || 0) + 1; });
+  planned.forEach(function (p) { if (p.target) targets[p.target] = targets[p.target] || 0; });
+  var uniqueTargets = Object.keys(targets).length;
+  var anchors = {};
+  links.forEach(function (l) { if (l.anchor) anchors[l.anchor] = 1; });
+  planned.forEach(function (p) { if (p.anchor) anchors[p.anchor] = 1; });
+  var uniqueAnchors = Object.keys(anchors).length;
+  var dfCount = links.filter(function (l) { return /df|dofollow/i.test(l.df || ''); }).length;
+  var pct = function (a, b) { return b ? Math.round(a / b * 100) + '%' : '—'; };
+  var tile = function (v, l, c) { return '<div class="tile ' + (c || '') + '"><b>' + v + '</b><span>' + l + '</span></div>'; };
+  var pill = function (t, c) { return '<span class="pill ' + c + '">' + esc(t) + '</span>'; };
+  var brand = o.brand || host(o.site);
+  var h = '';
+
+  h += '<section class="head"><div><span class="kicker">' + esc(o.service || 'Crowdo Links') + (FINAL ? ' · final report' : ' · report') + '</span><h1>' + esc(host(o.site) || o.site) + '</h1><p class="sub">' + esc(o.package || '') + (o.id ? ' · Order ' + esc(o.id) : '') + '</p></div>';
+  h += '<div class="facts">' + (FINAL ? '<div><span>Status</span><b class="done">✓ Completed</b></div><div><span>Delivered</span><b>' + esc(o.doneDate) + '</b></div><div><span>Brand</span><b>' + esc(brand) + '</b></div>'
+    : '<div><span>Status</span><b>In progress</b></div><div><span>Started</span><b>' + esc(o.orderDate) + '</b></div><div><span>Live by</span><b>' + esc(o.deadline) + '</b></div>') + '<div><span>Manager</span><b>' + esc(o.manager || 'Andrei') + '</b></div></div></section>';
+
+  h += '<section class="block">';
+  if (!FINAL) h += '<div class="progress"><div class="progress__bar"><i style="width:' + Math.min(100, ordered ? total / ordered * 100 : 0) + '%;background:linear-gradient(90deg,#F6961B,#E5602B)"></i></div><span><b>' + total + ' of ' + ordered + '</b> links live · updated ' + esc(D.updated || '') + '</span></div>';
+  h += '<div class="tiles">'
+    + tile(total + ' / ' + ordered, 'links delivered', total >= ordered && ordered ? 'ok' : '')
+    + tile(pct(live, total), 'links live', 'ok')
+    + tile(uniqueDomains || '—', 'unique referring domains')
+    + tile(uniqueTargets || '—', 'target pages linked')
+    + tile(uniqueAnchors || '—', 'unique anchors used')
+    + tile(dfCount || (FINAL ? '0' : (planned.length || '—')), FINAL ? 'dofollow placements' : 'planned placements', 'or')
+    + '</div></section>';
+
+  if (FINAL) {
+    var item = function (ok, a, b) { return '<li class="check"><i class="' + (ok ? 'ok' : 'wait') + '">' + (ok ? '✓' : '!') + '</i><div><b>' + a + '</b><span>' + b + '</span></div></li>'; };
+    var pd = function (d) { var m = String(d || '').match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/); return m ? new Date(+m[3], m[2] - 1, +m[1]) : new Date(d); };
+    var onTime = !(o.doneDate && o.deadline && pd(o.doneDate) > pd(o.deadline));
+    var promise = item(total >= ordered && onTime, total + ' of ' + ordered + ' links delivered' + (onTime ? ' on time' : ''), 'Delivered ' + esc(o.doneDate || '—') + ' · deadline ' + esc(o.deadline || '—'))
+      + item(live === total && total > 0, 'All published links are live', live + ' / ' + total + ' live')
+      + item(uniqueDomains > 0, 'Placements on unique domains', uniqueDomains + ' referring domains')
+      + item(uniqueTargets > 0, 'Target pages received links', uniqueTargets + ' target pages')
+      + item(uniqueAnchors > 0, 'Natural anchor mix', uniqueAnchors + ' unique anchors');
+    var allOk = total >= ordered && onTime && live === total && uniqueDomains > 0;
+    var count = function (f) { var m = {}; links.forEach(function (l) { var k = f(l) || '—'; m[k] = (m[k] || 0) + 1; }); return Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).map(function (k) { return [k, m[k]]; }); };
+    var bars = function (f, color) { return count(f).slice(0, 6).map(function (p) { return '<div class="bar"><span>' + esc(p[0]) + '</span><div><i style="width:' + (p[1] / (total || 1) * 100) + '%;background:' + color + '"></i></div><b>' + p[1] + '</b></div>'; }).join(''); };
+    h += '<section class="block"><div class="bh"><h2>Package promise</h2><span>' + (allOk ? '<span class="ok-all">✓ Everything in your package is delivered</span>' : 'What we promised vs what you got') + '</span></div><div class="grid2">'
+      + '<div class="card"><h3>' + esc(o.package || 'Your package') + '</h3><ul class="checks">' + promise + '</ul></div>'
+      + '<div class="card"><h3>Where your links were placed</h3><p>Links by referring domain</p>' + (bars(function (l) { return host(l.thread); }, '#2F63F6') || '<p class="muted">No placements yet.</p>') + '</div></div></section>';
+  }
+
+  var rows = links.map(function (l) {
+    var st = /live|живая/i.test(l.status) ? pill('Live', 'ok') : /removed|удал/i.test(l.status) ? pill('Removed', 'bad') : pill('Checking', 'wait');
+    var df = l.df ? pill(l.df, /df|dofollow/i.test(l.df) ? 'ok' : 'off') : '';
+    return '<tr><td><a href="' + esc(l.thread) + '" target="_blank" rel="noopener nofollow">' + esc(host(l.thread)) + '</a><small>' + esc(l.thread) + '</small></td><td>' + (l.anchor ? '“' + esc(l.anchor) + '”' : '—') + '<small>' + esc(l.target || '') + '</small></td><td>' + esc(l.date || '—') + '</td><td>' + (l.target ? '<a href="' + esc(l.target) + '" target="_blank" rel="noopener">' + esc(host(l.target) || l.target) + '</a>' : '—') + '</td><td>' + st + ' ' + df + '</td></tr>';
+  }).join('');
+  h += '<section class="block"><div class="bh"><h2>' + (FINAL ? 'All published links' : 'Your published links') + '</h2><span>Referring page · anchor · target URL</span></div><div class="tablewrap"><table><thead><tr><th>Community</th><th>Anchor &amp; target</th><th>Placed</th><th>Target page</th><th>Status</th></tr></thead><tbody>' + (rows || '<tr><td colspan="5">First published links will appear here soon.</td></tr>') + '</tbody></table></div><p class="fine">Each row is a live placement from the order sheet, starting at the row linked in the Crowd table.</p></section>';
+
+  if (planned.length) {
+    var prow = planned.map(function (p, i) {
+      return '<tr><td class="n">' + (i + 1) + '</td><td>' + (p.target ? '<a href="' + esc(p.target) + '" target="_blank" rel="noopener">' + esc(p.target) + '</a>' : '—') + '</td><td>' + esc(p.anchor || '—') + '</td></tr>';
+    }).join('');
+    h += '<section class="block"><div class="bh"><h2>Target pages and anchors</h2><span>' + planned.length + ' planned placements from the order brief</span></div><div class="tablewrap"><table><thead><tr><th class="n">#</th><th>Target URL</th><th>Anchor</th></tr></thead><tbody>' + prow + '</tbody></table></div></section>';
+  }
+
+  var I = function (p) { return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; };
+  var IC = { rank: I('<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>'), ai: I('<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>'),
+    health: I('<path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"/>'), chart: I('<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>'),
+    link: I('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>') };
+  var trackingBlock = function (title, lead, items, mockRows, note) {
+    if (!o.tracking) return '';
+    var its = items.map(function (x) { return '<div class="tk__i"><span class="tk__ic">' + IC[x[0]] + '</span><div><b>' + x[1] + '</b><span>' + x[2] + '</span><em>' + x[3] + '</em></div></div>'; }).join('');
+    var line = function (c, pts) { return '<svg viewBox="0 0 120 34" width="120" height="34"><polyline points="' + pts + '" fill="none" stroke="' + c + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
+    var mock = mockRows.map(function (r) { return '<div class="tk__row"><b>' + r[0] + '</b>' + (r[1] === 'up1' ? line('#2F63F6', '0,30 20,26 40,27 60,18 80,14 100,9 120,4') : r[1] === 'up2' ? line('#F28C28', '0,31 20,30 40,24 60,22 80,15 100,12 120,6') : '<span class="tk__ok">' + esc(r[1]) + '</span>') + '</div>'; }).join('');
+    return '<section class="tk" id="tracking"><div><span class="kicker">Your personal dashboard</span><h2>' + title + '</h2><p class="tk__lead">' + lead + '</p><div class="tk__grid">' + its + '</div></div>'
+      + '<div class="tk__side"><div class="tk__mock"><div class="tk__bar"><i></i><i></i><i></i><span>' + esc(host(o.tracking) || 'your dashboard') + '</span></div><div class="tk__body">' + mock + '</div></div>'
+      + '<a class="tk__btn" href="' + esc(o.tracking) + '" target="_blank" rel="noopener">Open my tracking dashboard →</a><p class="tk__note">' + note + '</p></div></section>';
+  };
+
+  var N = D.next || {}, P = N.product || null;
+  var utm = function (u, c) { return u + (u.indexOf('?') > -1 ? '&' : '?') + 'utm_source=report&utm_medium=client_report&utm_campaign=' + c; };
+  var WHY = [];
+  if (P) {
+    WHY.push('<b>The campaign is live.</b> ' + total + ' of ' + ordered + ' Crowdo Links are already published for ' + esc(brand) + '.');
+    WHY.push('<b>Keep the signal fresh.</b> New mentions and citations help Google and AI keep finding your brand in community discussions.');
+    WHY.push('<b>The next step.</b> ' + esc(P.text));
+  }
+  var nextBlock = function () {
+    if (!FINAL || !P) return '';
+    var url = utm(P.url, 'final_next') + (N.code ? '&coupon=' + encodeURIComponent(N.code) : '');
+    return '<section class="xsell"><div class="xsell__main"><span class="kicker">Recommended next step · −' + esc(N.discount || '10%') + ' for you</span><h2>' + esc(N.title) + '</h2><p>' + esc(P.text) + '</p>'
+      + (WHY.length ? '<p class="xsell__why">Why this is your next step</p><ul class="why">' + WHY.map(function (t, i) { return '<li><i>' + (i + 1) + '</i><span>' + t + '</span></li>'; }).join('') + '</ul>'
+        : (P.points ? '<ul class="xsell__pts">' + P.points.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '')) + '</div>'
+      + '<div class="xsell__side"><span class="xsell__label">Your promo code</span><div class="code"><b id="pcode">' + esc(N.code) + '</b><button type="button" id="copy">Copy</button></div><span class="xsell__note">' + esc(N.discount || '10%') + ' off ' + esc(P.name) + ' · applied automatically via the button</span>'
+      + '<div class="next__btns"><a class="btn btn_or" href="' + esc(url) + '">Order now →</a><a class="btn btn_ghost" href="https://crowdo.net/schedule-a-call/">Book a call</a></div></div></section>';
+  };
+
+  var moreBlock = function () {
+    var list = (D.more || []).filter(function (p) { return !(FINAL && P && p.name === P.name); }).slice(0, 5);
+    if (!list.length) return '';
+    var cards = list.map(function (p, i) {
+      var hl = !FINAL && i === 0 && P && p.name === P.name;
+      return '<a class="mc' + (hl ? ' mc_hl' : '') + '" href="' + esc(utm(p.url, FINAL ? 'final_more' : 'report_more')) + '" target="_blank" rel="noopener">' + (hl ? '<span class="mc__tag">Best next step</span>' : '') + '<span class="kicker">' + esc(p.kicker) + '</span><b>' + esc(p.name) + '</b><span class="mc__d">' + esc(p.text) + '</span><span class="mc__f"><em>' + esc(p.price) + '</em><i>See details →</i></span></a>';
+    }).join('');
+    return '<section class="block"><div class="bh"><h2>' + (FINAL ? 'More from Crowdo' : 'Grow further with Crowdo') + '</h2><span>Works together with your current campaign</span></div><div class="more' + (list.length === 4 ? ' more_4' : '') + '">' + cards + '</div></section>';
+  };
+
+  h += trackingBlock('Placements, anchors and live links – at one link',
+    'The table above is a snapshot from the report date. Your personal dashboard re-checks placements and shows how the campaign grows.',
+    [['link', 'Every published URL', 'Referring page, anchor and target URL for each Crowdo Link in this order.', 'Crowdo'],
+     ['chart', 'Placement mix', 'Which communities and target pages received links.', 'Crowdo'],
+     ['health', 'Link health', 'Each placement re-checked: live or removed.', 'Crowdo monitoring'],
+     ['rank', 'Anchor coverage', 'Brand, URL and keyword anchors used in the campaign.', 'Crowdo']],
+    [['Published links', String(total)], ['Live links', pct(live, total || 1)], ['Referring domains', String(uniqueDomains || '—')]],
+    'Private link for you and your team');
+  h += nextBlock() + moreBlock();
+  el.innerHTML = h;
+  var cp = document.getElementById('copy');
+  if (cp) cp.addEventListener('click', function () { var t = document.getElementById('pcode').textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { cp.textContent = 'Copied ✓'; }, function () { var r = document.createRange(); r.selectNode(document.getElementById('pcode')); getSelection().removeAllRanges(); getSelection().addRange(r); }); setTimeout(function () { cp.textContent = 'Copy'; }, 2000); });
+})();
+</script>
+</body>
+</html>
